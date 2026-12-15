@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="ui_ctrl.js" defer></script>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <title>kNewledge</title>
+</head>
+
+<body>
+    <div class="header">
+        <h1 class="white_text" id="header_title">Bem vindo ao "kNewledge"</h1>
+
+        <h4 class="white_text">Este site possui a missão de te ajudar a organizar e guardar seus conhecimentos</h4>
+    </div>
+    
+    <br/>
+    
+    <div id="tools">
+        <div id="search_ui">
+            <h2 class="white_text">Procure o ramo: <input type="text" id="search" oninput="filter_notes()"></h2>
+        </div>
+        
+        <hr/>
+        
+        <div id="create_ui">
+            <h2 class="white_text">Criar um ramo</h2>
+            
+            <table>
+                <tr>
+                    <td><p class="white_text">Nome do ramo:</p></td>
+                    <td><input type="title" id="title"></td>
+                </tr>
+
+                <tr>
+                    <td><p class="white_text">Sobre:</p></td>
+                    <td><textarea id="about" rows="5" cols="40"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <button class="btn" onclick="create_ui()">Criar ramo</button>
+                    </td>
+                </td>
+            </table>
+        </div>
+    
+    </div>
+    
+    <hr/>
+    
+    <div id="container">
+        <h1 class="white_text" id="ramos_title">Ramos:</h1>
+    </div>    
+</body>
+</html>

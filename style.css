@@ -1,0 +1,66 @@
+body {
+    background: linear-gradient(to left, rgb(255, 231, 231), rgb(253, 108, 108));
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+
+.notes {
+    background-color: rgb(255, 206, 206);
+
+    border: 2px solid rgb(133, 0, 0);
+    border-radius: 8px;
+}
+
+.white_text {
+    font-family: Arial;
+    color: white;
+}
+
+.black_text {
+    font-family: Arial;
+    color: black;
+}
+
+.btn {
+    background-color: rgb(255, 254, 254);
+    color: rgb(255, 0, 0);
+
+    width: 120px;
+    height: 30px; 
+
+    border: 2px solid rgb(133, 0, 0);
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-family: Arial;
+    
+    cursor: pointer;
+
+    animation: showup 4.5s ease forwards;
+
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: rgb(189, 189, 189);
+
+    border: 2px solid rgb(211, 0, 0);
+
+    font-size: 17px;
+
+    transition: background-color 0.3s, font-size 0.3s;
+}
+
+.note_text {
+    font-family: Arial;
+    color: rgb(199, 0, 0);
+}
