@@ -8,6 +8,7 @@ body {
     background: linear-gradient(to left, rgb(255, 231, 231), rgb(253, 108, 108));
     font-family: Arial, sans-serif;
     padding: 16px;
+    overflow-x: hidden;
 }
 
 .header {
@@ -19,6 +20,96 @@ body {
     gap: 8px;
     margin: 0 auto 24px;
     max-width: 900px;
+    width: 100%;
+}
+
+#header_title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    line-height: 1.2;
+}
+
+.header h4 {
+    margin: 0;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+#tools,
+#container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#search_ui h2,
+#create_ui h2,
+#ramos_title {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    margin-top: 0;
+}
+
+#search_ui h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#search,
+#title,
+#about {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    border: 2px solid rgb(133, 0, 0);
+    border-radius: 6px;
+    background-color: rgb(255, 254, 254);
+    color: black;
+    padding: 8px 10px;
+    max-width: 100%;
+}
+
+#search {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+#create_ui table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#create_ui td {
+    padding: 6px 4px;
+    vertical-align: top;
+}
+
+#create_ui td:first-child {
+    width: 130px;
+}
+
+#create_ui p {
+    margin: 4px 0;
+}
+
+#title {
+    width: 100%;
+    max-width: 420px;
+}
+
+#about {
+    width: 100%;
+    max-width: 520px;
+    min-height: 110px;
+    resize: vertical;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(133, 0, 0, 0.35);
+    margin: 20px auto;
+    max-width: 900px;
 }
 
 .notes {
@@ -29,6 +120,7 @@ body {
     margin: 16px auto;
     max-width: 900px;
     width: 100%;
+    overflow-wrap: break-word;
 }
 
 .white_text {
@@ -49,29 +141,25 @@ body {
 .btn {
     background-color: rgb(255, 254, 254);
     color: rgb(255, 0, 0);
-
     min-width: 120px;
-    min-height: 36px;
-    padding: 6px 14px;
-
+    min-height: 38px;
+    padding: 8px 16px;
     border: 2px solid rgb(133, 0, 0);
-    border-radius: 4px;
-
+    border-radius: 6px;
     font-size: 14px;
     font-family: Arial, sans-serif;
     text-align: center;
     cursor: pointer;
-
-    animation: showup 4.5s ease forwards;
-    transition: background-color 0.3s ease, border-color 0.3s ease, font-size 0.3s ease, transform 0.2s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-    background-color: rgb(189, 189, 189);
+    background-color: rgb(235, 235, 235);
     border-color: rgb(211, 0, 0);
-    font-size: 16px;
+    transform: translateY(-1px);
 }
 
+/* Celulares */
 @media (max-width: 600px) {
     body {
         padding: 12px;
@@ -82,6 +170,22 @@ body {
         gap: 6px;
     }
 
+    #create_ui tr {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+    }
+
+    #create_ui td {
+        padding: 3px 0;
+        width: 100% !important;
+    }
+
+    #title,
+    #about {
+        max-width: 100%;
+    }
+
     .notes {
         padding: 12px 14px;
         border-radius: 6px;
@@ -89,16 +193,19 @@ body {
 
     .btn {
         width: 100%;
-        max-width: 280px;
-        min-height: 42px;
+        min-height: 44px;
         font-size: 15px;
-    }
-
-    .btn:hover {
-        font-size: 16px;
     }
 }
 
+/* Tablets / telas médias */
+@media (min-width: 601px) and (max-width: 1023px) {
+    body {
+        padding: 20px;
+    }
+}
+
+/* Computador / telas grandes */
 @media (min-width: 1024px) {
     body {
         padding: 28px 32px;
