@@ -1,5 +1,13 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
+    min-height: 100vh;
     background: linear-gradient(to left, rgb(255, 231, 231), rgb(253, 108, 108));
+    font-family: Arial, sans-serif;
+    padding: 16px;
 }
 
 .header {
@@ -9,58 +17,95 @@ body {
     align-items: center;
     text-align: center;
     gap: 8px;
-    margin-bottom: 24px;
+    margin: 0 auto 24px;
+    max-width: 900px;
 }
-
 
 .notes {
     background-color: rgb(255, 206, 206);
-
     border: 2px solid rgb(133, 0, 0);
     border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px auto;
+    max-width: 900px;
+    width: 100%;
 }
 
 .white_text {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     color: white;
 }
 
 .black_text {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     color: black;
+}
+
+.note_text {
+    font-family: Arial, sans-serif;
+    color: rgb(199, 0, 0);
 }
 
 .btn {
     background-color: rgb(255, 254, 254);
     color: rgb(255, 0, 0);
 
-    width: 120px;
-    height: 30px; 
+    min-width: 120px;
+    min-height: 36px;
+    padding: 6px 14px;
 
     border: 2px solid rgb(133, 0, 0);
     border-radius: 4px;
 
     font-size: 14px;
-    font-family: Arial;
-    
+    font-family: Arial, sans-serif;
+    text-align: center;
     cursor: pointer;
 
     animation: showup 4.5s ease forwards;
-
-    text-align: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease, font-size 0.3s ease, transform 0.2s ease;
 }
 
 .btn:hover {
     background-color: rgb(189, 189, 189);
-
-    border: 2px solid rgb(211, 0, 0);
-
-    font-size: 17px;
-
-    transition: background-color 0.3s, font-size 0.3s;
+    border-color: rgb(211, 0, 0);
+    font-size: 16px;
 }
 
-.note_text {
-    font-family: Arial;
-    color: rgb(199, 0, 0);
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        margin-bottom: 18px;
+        gap: 6px;
+    }
+
+    .notes {
+        padding: 12px 14px;
+        border-radius: 6px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 280px;
+        min-height: 42px;
+        font-size: 15px;
+    }
+
+    .btn:hover {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        padding: 28px 32px;
+    }
+
+    .btn {
+        width: auto;
+        min-width: 130px;
+    }
 }
