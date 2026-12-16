@@ -141,22 +141,27 @@ hr {
 .btn {
     background-color: rgb(255, 254, 254);
     color: rgb(255, 0, 0);
+
     min-width: 120px;
-    min-height: 38px;
-    padding: 8px 16px;
+    min-height: 36px;
+    padding: 6px 14px;
+
     border: 2px solid rgb(133, 0, 0);
-    border-radius: 6px;
+    border-radius: 4px;
+
     font-size: 14px;
     font-family: Arial, sans-serif;
     text-align: center;
     cursor: pointer;
-    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+
+    animation: showup 4.5s ease forwards;
+    transition: background-color 0.3s ease, border-color 0.3s ease, font-size 0.3s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-    background-color: rgb(235, 235, 235);
+    background-color: rgb(189, 189, 189);
     border-color: rgb(211, 0, 0);
-    transform: translateY(-1px);
+    font-size: 16px;
 }
 
 /* Celulares */
