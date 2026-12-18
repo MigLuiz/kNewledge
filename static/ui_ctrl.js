@@ -22,6 +22,8 @@ function renderRamo(ramo) {
     card.appendChild(h2);
     card.appendChild(p);
     container.appendChild(card);
+
+    showup(card); // <-- adicione esta linha
 }
 
 function atualizarVisibilidadeTitulo() {
