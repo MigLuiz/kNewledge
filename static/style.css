@@ -11,6 +11,27 @@ body {
     overflow-x: hidden;
 }
 
+/* Elemento começa invisível e aparece quando recebe .visible (via IntersectionObserver) */
+.showup-on-view {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.showup-on-view.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Quem prefere menos movimento não vê animação */
+@media (prefers-reduced-motion: reduce) {
+    .showup-on-view {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 .header {
     display: flex;
     flex-direction: column;
@@ -154,7 +175,6 @@ hr {
     text-align: center;
     cursor: pointer;
 
-    animation: showup 4.5s ease forwards;
     transition: background-color 0.3s ease, border-color 0.3s ease, font-size 0.3s ease, transform 0.2s ease;
 }
 
