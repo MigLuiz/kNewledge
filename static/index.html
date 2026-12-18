@@ -10,10 +10,14 @@
     <link rel="icon" type="image/png" href="icon_v2.png">
     
     <title>kNewledge</title>
+
+    <noscript>
+        <style>.showup-on-view { opacity: 1; transform: none; }</style>
+    </noscript>
 </head>
 
 <body>
-    <div class="header">
+    <div class="header showup-on-view">
         <h1 class="white_text" id="header_title">Bem vindo ao "kNewledge"</h1>
 
         <h4 class="white_text">Este site possui a missão de te ajudar a organizar e guardar seus conhecimentos</h4>
@@ -21,7 +25,7 @@
     
     <br/>
     
-    <div id="tools">
+    <div id="tools" class="showup-on-view">
         <div id="search_ui">
             <h2 class="white_text">Procure o ramo: <input type="text" id="search" oninput="filter_notes()"></h2>
         </div>
@@ -53,8 +57,38 @@
     
     <hr/>
     
-    <div id="container">
+    <div id="container" class="showup-on-view">
         <h1 class="white_text" id="ramos_title">Ramos:</h1>
     </div>    
+
+    <script>
+        // Anima os elementos .showup-on-view quando entram na tela.
+        // Fica no próprio HTML para não depender de outro arquivo.
+        window.showupObserver = (function () {
+            if (!("IntersectionObserver" in window)) return null;
+            return new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
+        })();
+
+        // Registra um elemento (também pode ser chamado para ramos criados depois)
+        window.showup = function (el) {
+            el.classList.add("showup-on-view");
+            if (window.showupObserver) {
+                window.showupObserver.observe(el);
+            } else {
+                el.classList.add("visible"); // navegador antigo: mostra direto
+            }
+        };
+
+        document.querySelectorAll(".showup-on-view").forEach(function (el) {
+            window.showup(el);
+        });
+    </script>
 </body>
 </html>
