@@ -186,6 +186,11 @@ hr {
     font-size: 16px;
 }
 
+#version {
+    opacity: 50%;
+    color: rgb(211, 0, 0);
+}
+
 /* Celulares */
 @media (max-width: 600px) {
     body {
